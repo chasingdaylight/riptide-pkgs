@@ -1,0 +1,25 @@
+// Noto Sans HK 2.004: https://github.com/notofonts/noto-cjk/tree/Sans2.004/Sans/SubsetOTF/HK
+// 2.004 is 2.4.0 as RIPTIDE writes a version. The address names the tag's commit.
+// The size is upstream's; the SHA-256 is of the file, whose git blob hash is upstream's.
+package:
+{
+  name: "noto-sans-hk"
+  version: "2.4.0"
+  title: "Noto Sans HK"
+  description: "Traditional Chinese (Hong Kong), for text the editor's and the terminal's font lacks"
+  homepage: "https://github.com/notofonts/noto-cjk"
+  license: "OFL-1.1"
+  riptide: "0.1.0"
+  download:
+  {
+    platform: "any"
+    url: "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/SubsetOTF/HK/NotoSansHK-Regular.otf"
+    sha256: "8a43afea92bb58dfd9027bd7ac6f5b0b2662e2ffb3e7c1edc02c62b2b21924f1"
+    size: 5688384
+    format: "file"
+  }
+  font:
+  {
+    file: "NotoSansHK-Regular.otf"
+  }
+}
