@@ -1,0 +1,28 @@
+# riptide-pkgs
+
+<!-- cspell:ignore pkgs -->
+
+The index of the packages that [RIPTIDE](https://github.com/chasingdaylight/riptide) can install at run time: language servers and themes it does not carry itself. It is a git repository and not a service, as Zed's extensions, Sublime Text's Package Control channel and winget's manifests are kept: one manifest per package and version, saying where its file is, its SHA-256 and what it gives. The files stay on their authors' release pages; RIPTIDE reads the manifests, downloads what the user asks for, and installs it only if its hash is the manifest's.
+
+RIPTIDE's design says what a package is and how RIPTIDE installs it: [Packages](https://github.com/chasingdaylight/riptide/blob/dev/docs/design.md#packages).
+
+## Layout
+
+```text
+packages/
+  NAME/
+    VERSION.riptide_package
+```
+
+The folder is the package's name and the file name its version, as the manifest says them: `packages/zls/0.17.1.riptide_package`. A new version is a new file beside the others; a published version's file is not changed, except to take it out.
+
+## Adding a manifest
+
+1. Copy a manifest of the same kind (`packages/zls/0.17.1.riptide_package` for a language server) to `packages/NAME/VERSION.riptide_package`, and fill in its fields: its name (lowercase letters, digits and `-`), version (`MAJOR.MINOR.PATCH`), title, description, homepage, license (SPDX), the oldest RIPTIDE that reads it, a `download` per platform (`x86_64-windows`) with the file's `https://` address, its SHA-256, its size in bytes and its format (`zip` or `file`), and what it gives (`language_server` or `theme`).
+2. Take the SHA-256 and the size from the release page where it states them (GitHub shows each release file's digest), or from the file itself: `sha256sum FILE`. A manifest names a published release file that is not replaced afterward; the hash pins exactly that file.
+3. Check it as CI will, with RIPTIDE built from its sources: `riptide package check packages`.
+4. Open a pull request into `dev`. CI checks every manifest; a person reviews what it points to. `main`, which RIPTIDE reads, takes `dev` through a standing pull request that emanspeaks merges.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The packages the manifests point to have their own licenses, which each manifest names.

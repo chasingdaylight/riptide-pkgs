@@ -1,0 +1,4 @@
+# a checkout of RIPTIDE that the check builds
+/riptide/
+.zig-cache*/
+zig-out/

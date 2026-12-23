@@ -1,0 +1,27 @@
+{
+  "version": "0.2",
+  "ignorePaths": [
+    ".cspell.json*",
+    ".git/**",
+    ".gitignore",
+    // the checkout of RIPTIDE that the check builds
+    "riptide/**",
+    // the manifests: names, addresses and hashes of other projects
+    "packages/**",
+    "LICENSE"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": ".vscode/ltex.dictionary.en-US.txt",
+      "addWords": true
+    }
+  ],
+  "dictionaries": [
+    "bash",
+    "win32",
+    "zig",
+    "project-words"
+  ],
+  "allowCompoundWords": true
+}
