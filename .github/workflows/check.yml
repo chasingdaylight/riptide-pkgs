@@ -1,0 +1,57 @@
+name: Check
+
+# Every manifest read as RIPTIDE reads it, for every pull request (the
+# manifests come from outside, into dev) and every push to main: RIPTIDE is
+# built from its sources at the commit below and runs `riptide package check`
+# on `packages`. When RIPTIDE's manifest changes, move the commit in the same
+# pull request as the manifests that need it.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ZIG_VERSION: 0.17.1
+  # chasingdaylight/riptide's dev, with `riptide package check`
+  RIPTIDE_COMMIT: 7c73f9d0485bf073aeaa46625945a583382f29e7
+
+jobs:
+  manifests:
+    name: Manifests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: chasingdaylight/riptide
+          ref: ${{ env.RIPTIDE_COMMIT }}
+          path: riptide
+          # vendor/rstd, and its vendor/zigwin32
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: randyos-org/setup-zig@bd9719185e5350e25dfaed832f37f7e869f47469  # node24: v2.2.1 on Node.js 24, until upstream releases it
+        with:
+          version: ${{ env.ZIG_VERSION }}
+
+      - name: Build RIPTIDE
+        working-directory: riptide
+        run: zig build
+
+      - name: Read the manifests
+        run: riptide/zig-out/bin/riptide package check packages
