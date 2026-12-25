@@ -25,8 +25,8 @@ defaults:
 
 env:
   ZIG_VERSION: 0.17.1
-  # chasingdaylight/riptide's dev, with `font` and `any` in its manifests
-  RIPTIDE_COMMIT: 719b9aeac9c5f449dd5fbdcb32711e3b600baba2
+  # chasingdaylight/riptide's dev, with `terminal_profile` in its manifests
+  RIPTIDE_COMMIT: e99e452991a608e3d45caeebf3fecfaa3be981ff
 
 jobs:
   manifests:
