@@ -25,7 +25,7 @@ defaults:
 
 env:
   ZIG_VERSION: 0.17.1
-  # chasingdaylight/riptide's dev, with `terminal_profile` in its manifests
+  # riptide-editor/riptide's dev, with `terminal_profile` in its manifests
   RIPTIDE_COMMIT: e99e452991a608e3d45caeebf3fecfaa3be981ff
 
 jobs:
@@ -38,7 +38,7 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: chasingdaylight/riptide
+          repository: riptide-editor/riptide
           ref: ${{ env.RIPTIDE_COMMIT }}
           path: riptide
           # vendor/rstd, and its vendor/zigwin32
