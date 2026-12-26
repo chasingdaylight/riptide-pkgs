@@ -2,9 +2,9 @@
 
 <!-- cspell:ignore pkgs -->
 
-The index of the packages that [RIPTIDE](https://github.com/chasingdaylight/riptide) can install at run time: language servers, themes, fonts and shells it does not carry itself. It is a git repository and not a service, as Zed's extensions, Sublime Text's Package Control channel and winget's manifests are kept: one manifest per package and version, saying where its file is, its SHA-256 and what it gives. The files stay where their authors publish them; RIPTIDE reads the manifests, downloads what the user asks for, and installs it only if its hash is the manifest's.
+The index of the packages that [RIPTIDE](https://github.com/riptide-editor/riptide) can install at run time: language servers, themes, fonts and shells it does not carry itself. It is a git repository and not a service, as Zed's extensions, Sublime Text's Package Control channel and winget's manifests are kept: one manifest per package and version, saying where its file is, its SHA-256 and what it gives. The files stay where their authors publish them; RIPTIDE reads the manifests, downloads what the user asks for, and installs it only if its hash is the manifest's.
 
-RIPTIDE's design says what a package is and how RIPTIDE installs it: [Packages](https://github.com/chasingdaylight/riptide/blob/dev/docs/design.md#packages).
+RIPTIDE's design says what a package is and how RIPTIDE installs it: [Packages](https://github.com/riptide-editor/riptide/blob/dev/docs/design.md#packages).
 
 ## Layout
 

@@ -22,5 +22,6 @@ package:
   {
     name: "PowerShell"
     command: "pwsh.exe"
+    environment: { POWERSHELL_TELEMETRY_OPTOUT: "1" }
   }
 }
